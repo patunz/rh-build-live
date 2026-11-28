@@ -1,7 +1,7 @@
 {
- "fino": "2026-11-28T15:25:38Z",
- "stelle": 1544,
- "fork": 555,
+ "fino": "2026-11-28T23:37:43Z",
+ "stelle": 1565,
+ "fork": 556,
  "nostre": {
   "6": {
    "aperta": false,
@@ -13,6 +13,189 @@
   }
  },
  "voci": [
+  {
+   "da": "2026-11-28T15:25:38Z",
+   "a": "2026-11-28T23:37:43Z",
+   "issue_aperte": {
+    "n": 0,
+    "elenco": []
+   },
+   "issue_chiuse": {
+    "n": 0,
+    "elenco": []
+   },
+   "pr_aperte": {
+    "n": 125,
+    "elenco": [
+     {
+      "n": 9939,
+      "t": "refactor(New/UpperBound/Objects): extract column-count vanishing lemmas in `Rows`",
+      "u": "mathiasbynens",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/9939"
+     },
+     {
+      "n": 9940,
+      "t": "refactor(Lib/General/Algebra, New/Congruences): share the strict torsion length criterion",
+      "u": "Grativy6",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/9940"
+     },
+     {
+      "n": 9943,
+      "t": "refactor(Lib/PadicHodge): split `IsPotentiallyCrystalline.exists_hodge_basis` in `BlochKato`",
+      "u": "mathiasbynens",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/9943"
+     },
+     {
+      "n": 9944,
+      "t": "refactor(Lib/General/Analysis): prove `exists_contDiff_eventuallyEq` via Tau Ceti",
+      "u": "mathiasbynens",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/9944"
+     },
+     {
+      "n": 9945,
+      "t": "refactor(PadicHodge): use Tau Ceti for period matrix injectivity",
+      "u": "sqrt-of-2",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/9945"
+     },
+     {
+      "n": 9947,
+      "t": "refactor(Bruhat): use Tau Ceti for the mapped kernel formula",
+      "u": "sqrt-of-2",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/9947"
+     },
+     {
+      "n": 9948,
+      "t": "refactor(New/Derivatives/Divisibility): split the proof of `New.exists_newDirection_dvd`",
+      "u": "mathiasbynens",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/9948"
+     },
+     {
+      "n": 9949,
+      "t": "chore(New/Derivatives): drop unused Cohomology and PadicComparison imports",
+      "u": "hkalodner",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/9949"
+     }
+    ]
+   },
+   "pr_unite": {
+    "n": 815,
+    "elenco": [
+     {
+      "n": 5827,
+      "t": "refactor(Lib/ClassField/Places/Ideles): use Tau Ceti for finite idele divisor homomorphism",
+      "u": "weiwensangsang",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/5827"
+     },
+     {
+      "n": 5991,
+      "t": "refactor: remove redundant frame image lemma",
+      "u": "sqrt-of-2",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/5991"
+     },
+     {
+      "n": 6972,
+      "t": "refactor: use the lattice and inertia spectrum witnesses directly",
+      "u": "sqrt-of-2",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/6972"
+     },
+     {
+      "n": 7136,
+      "t": "refactor: localize hypotheses in the block diagonal lattice construction",
+      "u": "Liangebra",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/7136"
+     },
+     {
+      "n": 7338,
+      "t": "refactor(Pseudorepresentations): drop the PadicLimitsValuation import",
+      "u": "sqrt-of-2",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/7338"
+     },
+     {
+      "n": 7407,
+      "t": "refactor(Lib/Cohomology/ProjectiveLine): remove unused `pointOrTorus_true`",
+      "u": "weiwensangsang",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/7407"
+     },
+     {
+      "n": 7708,
+      "t": "refactor: use Tau Ceti's algebraically closed residue field instance",
+      "u": "haytmnjwgyge",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/7708"
+     },
+     {
+      "n": 7759,
+      "t": "refactor: share the Haar normalization in the archimedean floor bounds",
+      "u": "haytmnjwgyge",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/7759"
+     }
+    ]
+   },
+   "pr_chiuse": {
+    "n": 23,
+    "elenco": [
+     {
+      "n": 6103,
+      "t": "refactor: remove an unused nonnegativity fact from FillingAdmissible",
+      "u": "sqrt-of-2",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/6103"
+     },
+     {
+      "n": 8139,
+      "t": "refactor(PadicComparison/Crystalline): resolve all warnings in DividedPowerEnvelope",
+      "u": "sqrt-of-2",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/8139"
+     },
+     {
+      "n": 8187,
+      "t": "refactor(GLn/SchurModule): resolve all warnings in SchurOrthogonality",
+      "u": "sqrt-of-2",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/8187"
+     },
+     {
+      "n": 8197,
+      "t": "refactor(GLn/SchurModule): resolve all warnings in GramMatrix",
+      "u": "sqrt-of-2",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/8197"
+     },
+     {
+      "n": 8208,
+      "t": "refactor(GLn/SchurModule): resolve all warnings in WeylKernel",
+      "u": "sqrt-of-2",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/8208"
+     },
+     {
+      "n": 8465,
+      "t": "refactor(BlockEmbeddings): reuse the extendGL column identity",
+      "u": "alkor2000",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/8465"
+     },
+     {
+      "n": 9798,
+      "t": "refactor(ClassField): generalize index multiplication in short exact sequences",
+      "u": "alkor2000",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/9798"
+     },
+     {
+      "n": 9828,
+      "t": "refactor(PadicHodge): use Tau Ceti for the cyclotomic period factorization",
+      "u": "alkor2000",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/9828"
+     }
+    ]
+   },
+   "per_filone": [
+    0,
+    1,
+    9,
+    19,
+    96
+   ],
+   "nostre": [],
+   "stelle": 1565,
+   "fork": 556,
+   "stelle_prima": 1544,
+   "fork_prima": 555
+  },
   {
    "da": "2026-11-28T01:24:36Z",
    "a": "2026-11-28T15:25:38Z",
