@@ -1,7 +1,7 @@
 {
- "fino": "2026-11-28T23:37:43Z",
- "stelle": 1565,
- "fork": 556,
+ "fino": "2026-11-29T15:27:16Z",
+ "stelle": 1590,
+ "fork": 564,
  "nostre": {
   "6": {
    "aperta": false,
@@ -13,6 +13,196 @@
   }
  },
  "voci": [
+  {
+   "da": "2026-11-28T23:37:43Z",
+   "a": "2026-11-29T15:27:16Z",
+   "issue_aperte": {
+    "n": 1,
+    "elenco": [
+     {
+      "n": 10689,
+      "t": "Independent reproduction: sandboxed from-source `lake build`, all 175,187 oleans byte-identical to MIT; `con-leche --olean --compare` accepted",
+      "u": "jsp244",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/issues/10689"
+     }
+    ]
+   },
+   "issue_chiuse": {
+    "n": 0,
+    "elenco": []
+   },
+   "pr_aperte": {
+    "n": 957,
+    "elenco": [
+     {
+      "n": 10224,
+      "t": "doc(New/Derivatives/Field): add docstrings in PrimeDecomposition",
+      "u": "sangxsh",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/10224"
+     },
+     {
+      "n": 10266,
+      "t": "refactor(Lib/General/LinearAlgebra): characterize primitive matrices by integral vectors",
+      "u": "alkor2000",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/10266"
+     },
+     {
+      "n": 10292,
+      "t": "doc(Lib/Adelic/AutomorphicForms): add docstring in Cuspidality",
+      "u": "rohanarun",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/10292"
+     },
+     {
+      "n": 10306,
+      "t": "refactor(Lib/Weil/MixedModel): state the adelic block matrix of a Levi element",
+      "u": "alkor2000",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/10306"
+     },
+     {
+      "n": 10312,
+      "t": "refactor(Lib/Shimura/ThetaNormality): extract exists_ne_zero_forall_div_mem_range",
+      "u": "Sheape",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/10312"
+     },
+     {
+      "n": 10317,
+      "t": "doc(Lib/Adelic/Unitary): add docstrings in CongruenceLevels",
+      "u": "sangxsh",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/10317"
+     },
+     {
+      "n": 10325,
+      "t": "doc(Lib/General/Groups/CharacterTheory): add docstrings for finMean lemmas",
+      "u": "rohanarun",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/10325"
+     },
+     {
+      "n": 10329,
+      "t": "doc(Lib/Adelic/Unitary): add docstrings in GramMatrix",
+      "u": "rohanarun",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/10329"
+     }
+    ]
+   },
+   "pr_unite": {
+    "n": 311,
+    "elenco": [
+     {
+      "n": 8849,
+      "t": "refactor(Adelic/TraceFormula): use Tau Ceti nonsing_inv_mem in spanStabilizer",
+      "u": "gmberton",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/8849"
+     },
+     {
+      "n": 8853,
+      "t": "refactor(Weil/Fock): drop unused imports in PolynomialVectors",
+      "u": "gmberton",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/8853"
+     },
+     {
+      "n": 9661,
+      "t": "refactor(Lib/General/Topology): prove cyclicity for the original character",
+      "u": "riccardobrasca",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/9661"
+     },
+     {
+      "n": 9803,
+      "t": "refactor(Lib/LocalGL): use the hyperplane subgroup in the label character proof",
+      "u": "CollinYuanjieRen",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/9803"
+     },
+     {
+      "n": 9835,
+      "t": "refactor: share discrete logarithms on cyclic groups",
+      "u": "alkor2000",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/9835"
+     },
+     {
+      "n": 10224,
+      "t": "doc(New/Derivatives/Field): add docstrings in PrimeDecomposition",
+      "u": "sangxsh",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/10224"
+     },
+     {
+      "n": 10266,
+      "t": "refactor(Lib/General/LinearAlgebra): characterize primitive matrices by integral vectors",
+      "u": "alkor2000",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/10266"
+     },
+     {
+      "n": 10292,
+      "t": "doc(Lib/Adelic/AutomorphicForms): add docstring in Cuspidality",
+      "u": "rohanarun",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/10292"
+     }
+    ]
+   },
+   "pr_chiuse": {
+    "n": 283,
+    "elenco": [
+     {
+      "n": 7704,
+      "t": "refactor: label denominator cosets in the inverse ideal",
+      "u": "haytmnjwgyge",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/7704"
+     },
+     {
+      "n": 9340,
+      "t": "refactor(New/Appendix): make the Laplace radius estimates explicit",
+      "u": "enqiang",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/9340"
+     },
+     {
+      "n": 9402,
+      "t": "fix: make scale comparisons replayable",
+      "u": "enqiang",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/9402"
+     },
+     {
+      "n": 9637,
+      "t": "perf(New/Spanning): use monotonicity in the Gram perturbation bound",
+      "u": "enqiang",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/9637"
+     },
+     {
+      "n": 10367,
+      "t": "doc(Lib/Analytic): add docstrings in EntireLFunction",
+      "u": "rohanarun",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/10367"
+     },
+     {
+      "n": 10387,
+      "t": "doc(Lib/Adelic/AutomorphicForms): add docstrings in UnipotentRadical",
+      "u": "rohanarun",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/10387"
+     },
+     {
+      "n": 10405,
+      "t": "doc(Lib/General/Algebra): add docstrings in FittingIdealsAndLengths",
+      "u": "rohanarun",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/10405"
+     },
+     {
+      "n": 10499,
+      "t": "doc(Lib/Adelic/Adeles): add docstrings in AdditiveCharacter",
+      "u": "rohanarun",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/10499"
+     }
+    ]
+   },
+   "per_filone": [
+    2,
+    0,
+    180,
+    71,
+    705
+   ],
+   "nostre": [],
+   "stelle": 1590,
+   "fork": 564,
+   "stelle_prima": 1565,
+   "fork_prima": 556
+  },
   {
    "da": "2026-11-28T15:25:38Z",
    "a": "2026-11-28T23:37:43Z",
