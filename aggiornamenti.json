@@ -1,7 +1,7 @@
 {
- "fino": "2026-11-29T15:27:16Z",
- "stelle": 1590,
- "fork": 564,
+ "fino": "2026-11-30T00:00:37Z",
+ "stelle": 1610,
+ "fork": 566,
  "nostre": {
   "6": {
    "aperta": false,
@@ -13,6 +13,196 @@
   }
  },
  "voci": [
+  {
+   "da": "2026-11-29T15:27:16Z",
+   "a": "2026-11-30T00:00:37Z",
+   "issue_aperte": {
+    "n": 0,
+    "elenco": []
+   },
+   "issue_chiuse": {
+    "n": 1,
+    "elenco": [
+     {
+      "n": 6397,
+      "t": "Lean 4.37 bump: 66 declarations newly over 200k heartbeats; one at 99.94% of the global limit",
+      "u": "roy7",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/issues/6397"
+     }
+    ]
+   },
+   "pr_aperte": {
+    "n": 360,
+    "elenco": [
+     {
+      "n": 11343,
+      "t": "refactor(New/Spanning): reuse the Bessel vector normalization",
+      "u": "alkor2000",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/11343"
+     },
+     {
+      "n": 11344,
+      "t": "refactor(New/Spanning/Bessel/CutTailBound): split `exists_isCutPair_besselAverage`",
+      "u": "mathiasbynens",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/11344"
+     },
+     {
+      "n": 11345,
+      "t": "refactor(Lib/DiscreteSeries/Theta/FockJointHarmonics): split `inner_polarization_eq_zero`",
+      "u": "mathiasbynens",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/11345"
+     },
+     {
+      "n": 11347,
+      "t": "refactor(New/Spanning/RemainingTerms): drop the unused hypothesis `0 ≤ r` from encard_le_of_isIntegral_norm_le",
+      "u": "huseyin-akan",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/11347"
+     },
+     {
+      "n": 11348,
+      "t": "refactor(Lib/DiscreteSeries/Bessel/SchurBound): extract the reproducing-kernel identity of integral_inner_translate",
+      "u": "cannonballgamesstudio",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/11348"
+     },
+     {
+      "n": 11349,
+      "t": "refactor(Lib/Shimura/ThetaNormality/NormalGeneration): split `normBall_pow`",
+      "u": "mathiasbynens",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/11349"
+     },
+     {
+      "n": 11350,
+      "t": "refactor(Lib/Shimura/ThetaModuli/ThetaFamilyRigidity): split `exists_isTangentLog`",
+      "u": "mathiasbynens",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/11350"
+     },
+     {
+      "n": 11351,
+      "t": "refactor(New/UpperBound/Divisibility): split the proof of norm_detCharAt_diagN_le",
+      "u": "Sheape",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/11351"
+     }
+    ]
+   },
+   "pr_unite": {
+    "n": 308,
+    "elenco": [
+     {
+      "n": 6107,
+      "t": "refactor(Lib/General/LinearAlgebra): use Tau Ceti for Matrix.det_exp",
+      "u": "weiwensangsang",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/6107"
+     },
+     {
+      "n": 8148,
+      "t": "perf(Lib/PadicHodge/PeriodRings/CrystallineRings): guide unification in `BdRPlus.exists_associated_xi_pow`",
+      "u": "tarasdanty-glitch",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/8148"
+     },
+     {
+      "n": 8155,
+      "t": "perf(Lib/DiscreteSeries/FlenstedJensen): speed up SquareIntegrability proofs",
+      "u": "josephch405",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/8155"
+     },
+     {
+      "n": 8192,
+      "t": "refactor: drop the sign premise from the layer-cake bounds",
+      "u": "sqrt-of-2",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/8192"
+     },
+     {
+      "n": 8458,
+      "t": "refactor(Lib/Weil/DualPair): compare the four blocks in arrowProduct_twistedPairWeil",
+      "u": "yidakra",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/8458"
+     },
+     {
+      "n": 8558,
+      "t": "refactor: reuse left multiplication matrix transport in Shintani descent",
+      "u": "alkor2000",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/8558"
+     },
+     {
+      "n": 8572,
+      "t": "refactor(Spanning/Unfolding/Packing): state the bounded difference in h_ball",
+      "u": "rohanarun",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/8572"
+     },
+     {
+      "n": 8680,
+      "t": "refactor(Lib/PadicComparison/HodgeTate): replace erw in hodgeTateMap_cup",
+      "u": "nickita-khylkouski",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/8680"
+     }
+    ]
+   },
+   "pr_chiuse": {
+    "n": 64,
+    "elenco": [
+     {
+      "n": 8191,
+      "t": "refactor(Lib/Cohomology/PointClass): simplify proofs",
+      "u": "dilarasoylu",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/8191"
+     },
+     {
+      "n": 8340,
+      "t": "refactor(Lib/Shimura/Transfer): simplify proofs",
+      "u": "dilarasoylu",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/8340"
+     },
+     {
+      "n": 8390,
+      "t": "refactor(Lib/DiscreteSeries/Rigidity): simplify proofs",
+      "u": "dilarasoylu",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/8390"
+     },
+     {
+      "n": 8392,
+      "t": "refactor(Lib/DiscreteSeries/Character): simplify proofs",
+      "u": "dilarasoylu",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/8392"
+     },
+     {
+      "n": 8556,
+      "t": "perf: speed up New/Spanning/MainTerm/BadTypes",
+      "u": "rohanarun",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/8556"
+     },
+     {
+      "n": 8796,
+      "t": "refactor: simplify proofs in CongruenceRelation and KummerMaps",
+      "u": "dilarasoylu",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/8796"
+     },
+     {
+      "n": 8803,
+      "t": "refactor(Lib/PadicHodge/Limit): simplify proofs",
+      "u": "dilarasoylu",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/8803"
+     },
+     {
+      "n": 8819,
+      "t": "refactor(Lib/Adelic): simplify proofs",
+      "u": "dilarasoylu",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/8819"
+     }
+    ]
+   },
+   "per_filone": [
+    1,
+    2,
+    75,
+    13,
+    269
+   ],
+   "nostre": [],
+   "stelle": 1610,
+   "fork": 566,
+   "stelle_prima": 1590,
+   "fork_prima": 564
+  },
   {
    "da": "2026-11-28T23:37:43Z",
    "a": "2026-11-29T15:27:16Z",
