@@ -1,7 +1,7 @@
 {
- "fino": "2026-11-30T00:00:37Z",
- "stelle": 1610,
- "fork": 566,
+ "fino": "2026-11-30T18:59:11Z",
+ "stelle": 1628,
+ "fork": 572,
  "nostre": {
   "6": {
    "aperta": false,
@@ -13,6 +13,202 @@
   }
  },
  "voci": [
+  {
+   "da": "2026-11-30T00:00:37Z",
+   "a": "2026-11-30T18:59:11Z",
+   "issue_aperte": {
+    "n": 2,
+    "elenco": [
+     {
+      "n": 11857,
+      "t": "Unused declarations on main: which should be removed?",
+      "u": "roy7",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/issues/11857"
+     },
+     {
+      "n": 12071,
+      "t": "Structural & finite-control audit: vacuous anyGeometry (40e56bab) and 1D rank collapse (grh-compact)",
+      "u": "jackyreaps",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/issues/12071"
+     }
+    ]
+   },
+   "issue_chiuse": {
+    "n": 0,
+    "elenco": []
+   },
+   "pr_aperte": {
+    "n": 414,
+    "elenco": [
+     {
+      "n": 11723,
+      "t": "refactor(Lib/General/NumberTheory): remove the unused p-adic algebraicity criterion",
+      "u": "sqrt-of-2",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/11723"
+     },
+     {
+      "n": 11724,
+      "t": "refactor(Lib/General/Geometry): share factorization through open subschemes",
+      "u": "alkor2000",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/11724"
+     },
+     {
+      "n": 11725,
+      "t": "refactor(New/Reduction/Data): share the large-scale square bound",
+      "u": "alkor2000",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/11725"
+     },
+     {
+      "n": 11726,
+      "t": "refactor(New/Spanning): state the common-link bound as a corank",
+      "u": "alkor2000",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/11726"
+     },
+     {
+      "n": 11727,
+      "t": "refactor(New/Spanning/SecondMoment): remove unused inner_sum_sum_eq_card_mul",
+      "u": "sqrt-of-2",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/11727"
+     },
+     {
+      "n": 11728,
+      "t": "refactor(New/Spanning/SecondMoment): use finite-dimensional Frobenius estimates",
+      "u": "CollinYuanjieRen",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/11728"
+     },
+     {
+      "n": 11729,
+      "t": "refactor(Lib/Adelic): share rational matrix membership for rational points",
+      "u": "CollinYuanjieRen",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/11729"
+     },
+     {
+      "n": 11730,
+      "t": "refactor(Floors): use the adjoint formula for the hyperbolic Gram matrix",
+      "u": "CollinYuanjieRen",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/11730"
+     }
+    ]
+   },
+   "pr_unite": {
+    "n": 276,
+    "elenco": [
+     {
+      "n": 9277,
+      "t": "refactor(Lib/Adelic/Adeles/Basic): use Tau Ceti for completion maps",
+      "u": "bohemian-miser",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/9277"
+     },
+     {
+      "n": 9423,
+      "t": "refactor(Lib/Adelic/Reduction/MinkowskiTheorems): use Tau Ceti for Minkowski's second theorem",
+      "u": "bohemian-miser",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/9423"
+     },
+     {
+      "n": 9596,
+      "t": "refactor(Lib/Cohomology/ProjectiveLine): remove three seals of `addCommGroupH`",
+      "u": "roy7",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/9596"
+     },
+     {
+      "n": 9624,
+      "t": "refactor(New/Spanning/Frames): streamline proofs in RealPlaceGauge",
+      "u": "dilarasoylu",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/9624"
+     },
+     {
+      "n": 9868,
+      "t": "doc(Lib/PadicHodge/Kisin): add docstrings to z_eq_teichmuller and not_p_dvd_z",
+      "u": "gathre",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/9868"
+     },
+     {
+      "n": 11015,
+      "t": "doc(Lib/CM/Sigma): document differentiability, zeros, and Taylor expansions of theta sections",
+      "u": "gathre",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/11015"
+     },
+     {
+      "n": 11325,
+      "t": "refactor(New/Spanning): share the two-sided action on the Bessel kernel",
+      "u": "haytmnjwgyge",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/11325"
+     },
+     {
+      "n": 11327,
+      "t": "refactor(Lib/ClassField): extend finite places via valuation subrings",
+      "u": "haytmnjwgyge",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/11327"
+     }
+    ]
+   },
+   "pr_chiuse": {
+    "n": 44,
+    "elenco": [
+     {
+      "n": 5813,
+      "t": "refactor: prove first minimum positivity by lattice comparison",
+      "u": "danielkwalsh",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/5813"
+     },
+     {
+      "n": 8690,
+      "t": "refactor: remove unused isPlaceOver_iff_isEquiv_adicAbv",
+      "u": "sqrt-of-2",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/8690"
+     },
+     {
+      "n": 8753,
+      "t": "refactor(Lib/Cohomology/Hodge/CupProduct): flatten `DirectSum.induction_on` in `comp_assoc`",
+      "u": "dilarasoylu",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/8753"
+     },
+     {
+      "n": 8886,
+      "t": "refactor(New/Derivatives/Vacuum): drop redundant `obtain` type ascriptions",
+      "u": "dilarasoylu",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/8886"
+     },
+     {
+      "n": 8964,
+      "t": "refactor(New/Congruences/Lifting): simplify phi_pow_smul_mem_liftIdeal_iff",
+      "u": "dilarasoylu",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/8964"
+     },
+     {
+      "n": 11659,
+      "t": "refactor(Lib/GaloisRep/Main/CuspidalTypes): extract exists_forall_localCongruence_imp_mem",
+      "u": "cannonballgamesstudio",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/11659"
+     },
+     {
+      "n": 11706,
+      "t": "perf(New/Spanning/SecondMoment/FewTranslates): name the subspace in `orthoProj_comp_self`",
+      "u": "roy7",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/11706"
+     },
+     {
+      "n": 11715,
+      "t": "refactor(New/UpperBound): share the root substitution weight margins",
+      "u": "alkor2000",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/11715"
+     }
+    ]
+   },
+   "per_filone": [
+    0,
+    2,
+    73,
+    24,
+    317
+   ],
+   "nostre": [],
+   "stelle": 1628,
+   "fork": 572,
+   "stelle_prima": 1610,
+   "fork_prima": 566
+  },
   {
    "da": "2026-11-29T15:27:16Z",
    "a": "2026-11-30T00:00:37Z",
