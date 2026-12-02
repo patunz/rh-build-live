@@ -1,7 +1,7 @@
 {
- "fino": "2026-11-30T18:59:11Z",
- "stelle": 1628,
- "fork": 572,
+ "fino": "2026-12-02T02:05:56Z",
+ "stelle": 1664,
+ "fork": 579,
  "nostre": {
   "6": {
    "aperta": false,
@@ -13,6 +13,189 @@
   }
  },
  "voci": [
+  {
+   "da": "2026-11-30T18:59:11Z",
+   "a": "2026-12-02T02:05:56Z",
+   "issue_aperte": {
+    "n": 0,
+    "elenco": []
+   },
+   "issue_chiuse": {
+    "n": 0,
+    "elenco": []
+   },
+   "pr_aperte": {
+    "n": 648,
+    "elenco": [
+     {
+      "n": 12173,
+      "t": "doc(New/UpperBound/Objects): document class points agreement and chosen place cardinality",
+      "u": "gathre",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/12173"
+     },
+     {
+      "n": 12184,
+      "t": "refactor(New/Determinant/AuxiliaryForms/Turns): extract exists_squareLaw_grid_norm_sq",
+      "u": "cannonballgamesstudio",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/12184"
+     },
+     {
+      "n": 12243,
+      "t": "refactor(LocalGL/Green): use Tau Ceti's WittVector.instCharZero in FaithfulCharacter",
+      "u": "gmberton",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/12243"
+     },
+     {
+      "n": 12244,
+      "t": "refactor(General/Groups): delegate NonarchimedeanGroup instance to Tau Ceti in ProfiniteCharacters",
+      "u": "gmberton",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/12244"
+     },
+     {
+      "n": 12359,
+      "t": "refactor(Lib/GLn/Branching/NormBound): extract New.GL.weylNormSq_mulVec_eq_mul_of_adjoint_mul_eq_smul",
+      "u": "cannonballgamesstudio",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/12359"
+     },
+     {
+      "n": 12361,
+      "t": "refactor(Lib/SiegelWeil/RallisInner/SharpData): extract New.hasSum_vacuumCoeff_ofSplitPlace_uniformizer_zpow",
+      "u": "cannonballgamesstudio",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/12361"
+     },
+     {
+      "n": 12375,
+      "t": "refactor(Lib/CM/Integrality/IntegralSections): extract New.CMLattice.norm_eval_translatedX_le_one",
+      "u": "cannonballgamesstudio",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/12375"
+     },
+     {
+      "n": 12379,
+      "t": "refactor(New/UpperBound/Divisibility): split the proof of exists_schur_eq_map",
+      "u": "Sheape",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/12379"
+     }
+    ]
+   },
+   "pr_unite": {
+    "n": 556,
+    "elenco": [
+     {
+      "n": 8574,
+      "t": "refactor(Lib/PadicHodge/Crystalline): drop restated hypotheses in FixedRatios",
+      "u": "Dharmavati213",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/8574"
+     },
+     {
+      "n": 8749,
+      "t": "refactor(Lib): remove unneeded classical tactics",
+      "u": "dilarasoylu",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/8749"
+     },
+     {
+      "n": 8755,
+      "t": "refactor(Lib): remove unneeded classical tactics",
+      "u": "dilarasoylu",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/8755"
+     },
+     {
+      "n": 8762,
+      "t": "refactor(Lib): remove unneeded classical tactics",
+      "u": "dilarasoylu",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/8762"
+     },
+     {
+      "n": 8769,
+      "t": "refactor(Lib/Weil/DualPair): drop restated obtain types in ThetaLiftConvergence",
+      "u": "Dharmavati213",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/8769"
+     },
+     {
+      "n": 8778,
+      "t": "refactor(New): remove unneeded classical tactics",
+      "u": "dilarasoylu",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/8778"
+     },
+     {
+      "n": 8784,
+      "t": "refactor(Lib/Cohomology): remove classical from proofs that do not need it",
+      "u": "gmberton",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/8784"
+     },
+     {
+      "n": 8785,
+      "t": "refactor(Lib/DiscreteSeries): remove classical from proofs that do not need it",
+      "u": "gmberton",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/8785"
+     }
+    ]
+   },
+   "pr_chiuse": {
+    "n": 199,
+    "elenco": [
+     {
+      "n": 9582,
+      "t": "refactor: reuse Tau Ceti's absolutely integrally closed ring class",
+      "u": "Liangebra",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/9582"
+     },
+     {
+      "n": 9728,
+      "t": "feat(New/Reduction): round up in the one-sided prime remainder bound",
+      "u": "yidakra",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/9728"
+     },
+     {
+      "n": 10449,
+      "t": "doc(New/UpperBound/ElementaryDivisors/RootLemma): add docstrings for filtration and Levi lemmas",
+      "u": "rohanarun",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/10449"
+     },
+     {
+      "n": 10452,
+      "t": "doc(New/Reduction): add docstring for sum_apply_weight in PrimeSums",
+      "u": "rohanarun",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/10452"
+     },
+     {
+      "n": 10456,
+      "t": "doc(Lib/General/Algebra): add docstrings in IntegralPowerSeries",
+      "u": "rohanarun",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/10456"
+     },
+     {
+      "n": 10458,
+      "t": "doc(Lib/ClassField/Places/Ideles): add docstrings for local idele lemmas",
+      "u": "rohanarun",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/10458"
+     },
+     {
+      "n": 10459,
+      "t": "doc(Lib/Adelic/Adeles): add docstrings in AdditiveCharacter",
+      "u": "rohanarun",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/10459"
+     },
+     {
+      "n": 10460,
+      "t": "doc(Lib/CM/FormalGroup): add docstrings in InseparableDegree",
+      "u": "rohanarun",
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/10460"
+     }
+    ]
+   },
+   "per_filone": [
+    0,
+    1,
+    129,
+    45,
+    473
+   ],
+   "nostre": [],
+   "stelle": 1664,
+   "fork": 579,
+   "stelle_prima": 1628,
+   "fork_prima": 572
+  },
   {
    "da": "2026-11-30T00:00:37Z",
    "a": "2026-11-30T18:59:11Z",
