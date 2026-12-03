@@ -45,16 +45,14 @@ the slider to go back in time.
   or proofs. It is generated from our private version by
   `strumenti/architettura_pubblica.py`.
 - `comunita.json` holds our own texts for the "Community" panel: the threads
-  of work, our contributions and the list of projects. Issue and PR titles,
-  states and counts are read live from GitHub's public API in the visitor's
-  browser (cached for ten minutes); the grouping into threads is our reading
-  of the titles.
-- `aggiornamenti.json` is the log shown in the same panel. A scheduled
-  workflow (`.github/workflows/aggiornamenti.yml`) runs
-  `strumenti/aggiornamenti.py` twice a day and appends one entry with what
-  GitHub reports for the interval: issues and PRs opened, merged and closed,
-  stars, the state of our own issues and of our build. Facts only; the page
-  composes the sentences.
+  of work, our contributions and the list of projects. The panel is a snapshot
+  of the first days: `data/comunita-foto.json` has the issues and PRs opened
+  in the group repository between 20 and 23 November 2026, with the state they
+  had on 3 December. The grouping into threads is our reading of the titles.
+- `aggiornamenti.json` is the log shown in the same panel: four entries,
+  generated between 21 and 23 November by `strumenti/aggiornamenti.py` from
+  what GitHub reported for each interval. Facts only; the page composes the
+  sentences. The scheduled run is switched off.
 
 ## What is not here
 

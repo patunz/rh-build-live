@@ -1,6 +1,6 @@
 {
-  "aggiornato": "22 novembre 2026",
-  "aggiornato_en": "22 November 2026",
+  "aggiornato": "3 dicembre 2026",
+  "aggiornato_en": "3 December 2026",
   "nota": "Ricostruzione di Lucio Patone, condotta con Claude (Anthropic) come assistente. Questi esiti dicono che il nostro build riproduce quello di A. Sutherland e che Lean accetta la dimostrazione dell'enunciato: non sono la verifica in sandbox del gruppo, che ha un suo corso.",
   "nota_en": "Rebuild by Lucio Patone, carried out with Claude (Anthropic) as an assistant. These outcomes say that our build reproduces A. Sutherland's and that Lean accepts the proof of the statement: they are not the group's sandboxed verification, which runs on its own course.",
   "controlli": [
@@ -36,9 +36,9 @@
       "nome_en": "Re-check with leanchecker (Lean v4.33.1 toolchain)",
       "stato": "passato sul modulo Main, non completato sull'intero progetto",
       "stato_en": "passed on the Main module, not completed on the whole project",
-      "esito": "su Main uscita 0. Sull'intero progetto il programma tiene in memoria tutti i moduli e ha superato i 256 GB della macchina a metà del caricamento (87.113 moduli su 175.187): è stato interrotto dal sistema, senza segnalare errori di verifica",
-      "link": "",
-      "esito_en": "exit code 0 on Main. On the whole project the program keeps every module in memory and exceeded the machine's 256 GB halfway through loading (87,113 modules of 175,187): it was killed by the system, with no verification error reported"
+      "esito": "su Main uscita 0. Sull'intero progetto il programma tiene in memoria tutti i moduli e ha superato i 256 GB della macchina a metà del caricamento (87.113 moduli su 175.187): è stato interrotto dal sistema, senza segnalare errori di verifica. Il ricontrollo completo esiste ed è di A. Sutherland, che riporta 175.187 moduli su 175.187 accettati",
+      "link": "https://math.mit.edu/~drew/grh/",
+      "esito_en": "exit code 0 on Main. On the whole project the program keeps every module in memory and exceeded the machine's 256 GB halfway through loading (87,113 modules of 175,187): it was killed by the system, with no verification error reported. The complete re-check exists and is A. Sutherland's, who reports 175,187 of 175,187 modules accepted"
     }
   ]
 }

@@ -554,7 +554,7 @@ function renderPanel() {
   } else if (panel === 'comm') {
     eyebrow.textContent = T('La comunità', 'The community');
     top.append(eyebrow, x);
-    head.append(top, el('h2', '', T('Chi sta verificando, e come', 'Who is checking, and how')));
+    head.append(top, el('h2', '', T('I primi giorni della verifica', 'The first days of the verification')));
     defs = [['over', T('Quadro', 'Overview'), commOver], ['log', T('Diario', 'Log'), commLog], ['themes', T('Filoni', 'Threads'), commThemes], ['ours', T('I nostri', 'Ours'), commOurs], ['proj', T('Progetti', 'Projects'), commProj]];
   } else {
     eyebrow.textContent = T('Il build', 'The build');
@@ -689,7 +689,7 @@ function chart(pts, color, fmt) {
   return svg;
 }
 function tabChecks(body) {
-  body.append(el('div', '', T('Stiamo ricompilando da zero, su una macchina nostra, l\'archivio Lean con cui Levent Alpöge ha annunciato una dimostrazione dell\'ipotesi di Riemann. Non affermiamo nulla sulla correttezza della dimostrazione finché i controlli qui sotto non sono chiusi.', 'We are recompiling from scratch, on our own machine, the Lean archive with which Levent Alpöge announced a proof of the Riemann Hypothesis. We claim nothing about the correctness of the proof until the checks below are closed.')));
+  body.append(el('div', '', T('Abbiamo ricompilato da zero, su una macchina nostra, l\'archivio Lean con cui Levent Alpöge ha annunciato una dimostrazione dell\'ipotesi di Riemann. Qui sotto c\'è che cosa abbiamo controllato e con quale esito; non è un giudizio nostro sulla dimostrazione.', 'We recompiled from scratch, on our own machine, the Lean archive with which Levent Alpöge announced a proof of the Riemann Hypothesis. Below is what we checked and with what outcome; it is not a judgement of ours on the proof.')));
   if (!checks) { body.append(el('div', 'note', T('L\'elenco dei controlli non è raggiungibile in questo momento.', 'The list of checks cannot be reached right now.'))); return; }
   const dl = el('dl', 'rows');
   dl.style.cssText = 'grid-template-columns:minmax(0,1fr);gap:2px';
@@ -710,33 +710,25 @@ const cm = (n) => n + (n === 1 ? T(' commento', ' comment') : T(' commenti', ' c
 const ago = (iso) => { const s = Math.max(0, (Date.now() - Date.parse(iso)) / 1000), v = s < 5400 ? Math.round(s / 60) + ' min' : s < 172800 ? Math.round(s / 3600) + ' h' : Math.round(s / 86400) + T(' g', ' d'); return T(v + ' fa', v + ' ago'); };
 const day = (iso) => new Date(iso).toLocaleString(LOC, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
 async function loadComm() {
-  if (ghBusy || (gh && Date.now() - gh.t < 600000)) return;
+  if (ghBusy || gh) return;
   ghBusy = true; ghErr = '';
-  let cache = null;
   try {
     if (!comm) comm = await (await fetch('comunita.json?' + Date.now())).json();
     fetch('aggiornamenti.json?' + Date.now()).then((r) => r.json()).then((d) => { diary = d; if (panel === 'comm') renderPanel(); }).catch(() => {});
-    try { cache = JSON.parse(localStorage.getItem('gh')); } catch (e) {}
-    if (cache && Date.now() - cache.t < 600000) gh = cache;
-    else {
-      const j = async (u) => { const r = await fetch('https://api.github.com/repos/' + u, { headers: { Accept: 'application/vnd.github+json' } }); if (!r.ok) throw new Error(String(r.status)); return r.json(); };
-      const repos = comm.progetti.filter((p) => p.repo).map((p) => p.repo);
-      const [items, ...rs] = await Promise.all([j(comm.repo + '/issues?state=all&sort=updated&per_page=100'), ...repos.map((r) => j(r).catch(() => null))]);
-      const fresh = { t: Date.now(), repos: {}, items: items.map((i) => ({ n: i.number, t: i.title, open: i.state === 'open', pr: !!i.pull_request, merged: !!(i.pull_request && i.pull_request.merged_at), u: i.user.login, c: i.comments, ca: i.created_at, ua: i.updated_at, url: i.html_url })) };
-      rs.forEach((r, k) => { if (r) fresh.repos[repos[k]] = { stars: r.stargazers_count, forks: r.forks_count, pushed: r.pushed_at, desc: r.description }; });
-      gh = fresh;
-      try { localStorage.setItem('gh', JSON.stringify(gh)); } catch (e) {}
-    }
-  } catch (e) { ghErr = comm ? 'api' : 'json'; if (cache && !gh) gh = cache; }
+    const r = await fetch('data/comunita-foto.json');
+    if (!r.ok) throw new Error(String(r.status));
+    gh = await r.json();
+  } catch (e) { ghErr = 'json'; }
   ghBusy = false;
   if (panel === 'comm') renderPanel();
 }
 // vero se i dati ci sono; altrimenti scrive nella scheda perché mancano
 function commReady(body) {
-  if (gh && comm) { if (ghErr) body.append(el('div', 'note', T('GitHub non risponde in questo momento: questi sono i dati di ', 'GitHub is not answering right now: this is the data from ') + ago(new Date(gh.t).toISOString()) + '.')); return true; }
-  body.append(el('div', 'note', ghErr === 'api' ? T('GitHub limita le richieste di chi non è autenticato: riprova tra qualche minuto.', 'GitHub limits unauthenticated requests: try again in a few minutes.') : ghErr ? T('I dati della comunità non sono raggiungibili in questo momento.', 'The community data cannot be reached right now.') : T('Leggo issue e PR da GitHub.', 'Reading issues and PRs from GitHub.')));
+  if (gh && comm) return true;
+  body.append(el('div', 'note', ghErr ? T('I dati della comunità non sono raggiungibili in questo momento.', 'The community data cannot be reached right now.') : T('Leggo i dati.', 'Reading the data.')));
   return false;
 }
+const dateOnly = (iso) => new Date(iso).toLocaleDateString(LOC, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const isOurs = (i) => comm.nostri.some((o) => o.numero === i.n);
 const themeOf = (i) => comm.filoni.find((f) => f.numeri.includes(i.n)) || comm.filoni.find((f) => f.parole && new RegExp(f.parole, 'i').test(i.t)) || null;
 const link = (text, url, cls) => { const a = el('a', cls || '', text); if (/^https:\/\//.test(url)) { a.href = url; a.target = '_blank'; a.rel = 'noopener'; } return a; };
@@ -744,7 +736,7 @@ function itemLi(i) {
   const li = el('li'), state = i.merged ? T('unita', 'merged') : i.open ? T('aperta', 'open') : T('chiusa', 'closed');
   li.append(link('#' + i.n + ' ' + i.t, i.url));
   if (isOurs(i)) li.append(el('span', 'tag us', T('nostra', 'ours')));
-  li.append(el('small', '', (i.pr ? 'PR' : 'issue') + ' · ' + state + ' · ' + i.u + ' · ' + cm(i.c) + ' · ' + ago(i.ua)));
+  li.append(el('small', '', (i.pr ? 'PR' : 'issue') + ' · ' + state + ' · ' + i.u + ' · ' + cm(i.c) + ' · ' + day(i.ca)));
   return li;
 }
 function itemList(list, max) {
@@ -752,37 +744,37 @@ function itemList(list, max) {
   list.slice(0, max).forEach((i) => ul.append(itemLi(i)));
   return ul;
 }
-// barre: issue e PR aperte per ora, nelle ultime 36 ore
+// barre: issue e PR aperte per ora, nei giorni della fotografia
 function hourBars() {
-  const NS = 'http://www.w3.org/2000/svg', Wc = 340, Hc = 78, HN = 36, svg = document.createElementNS(NS, 'svg'), a = new Array(HN).fill(0), b = new Array(HN).fill(0), t1 = Date.now();
+  const NS = 'http://www.w3.org/2000/svg', Wc = 340, Hc = 78, t0 = Date.parse(gh.items[0].ca) - 3600000, t1 = Date.parse(gh.a), HN = Math.ceil((t1 - t0) / 3600000), svg = document.createElementNS(NS, 'svg'), a = new Array(HN).fill(0), b = new Array(HN).fill(0);
   svg.setAttribute('viewBox', '0 0 ' + Wc + ' ' + Hc); svg.setAttribute('role', 'img');
   for (const i of gh.items) { const h = HN - 1 - Math.floor((t1 - Date.parse(i.ca)) / 3600000); if (h >= 0 && h < HN) (i.pr ? b : a)[h]++; }
   const top = Math.max(1, ...a.map((v, k) => v + b[k])), bw = Wc / HN, sy = (v) => (v / top) * (Hc - 22);
   const add = (tag, at, text) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (text != null) e.textContent = text; svg.append(e); };
   add('line', { x1: 0, x2: Wc, y1: Hc - 16.5, y2: Hc - 16.5, stroke: 'rgba(154,164,196,0.2)' });
   for (let k = 0; k < HN; k++) {
-    if (b[k]) add('rect', { x: k * bw + 1, y: Hc - 17 - sy(b[k]), width: bw - 2, height: sy(b[k]), rx: 1, fill: '#78aafa' });
-    if (a[k]) add('rect', { x: k * bw + 1, y: Hc - 17 - sy(b[k]) - sy(a[k]), width: bw - 2, height: sy(a[k]), rx: 1, fill: '#f6b462' });
+    if (b[k]) add('rect', { x: k * bw + 0.5, y: Hc - 17 - sy(b[k]), width: bw - 1, height: sy(b[k]), rx: 1, fill: '#78aafa' });
+    if (a[k]) add('rect', { x: k * bw + 0.5, y: Hc - 17 - sy(b[k]) - sy(a[k]), width: bw - 1, height: sy(a[k]), rx: 1, fill: '#f6b462' });
   }
-  add('text', { x: 0, y: Hc - 3, 'text-anchor': 'start' }, T('36 ore fa', '36 hours ago'));
-  add('text', { x: Wc, y: Hc - 3, 'text-anchor': 'end' }, T('adesso', 'now'));
+  add('text', { x: 0, y: Hc - 3, 'text-anchor': 'start' }, day(gh.items[0].ca));
+  add('text', { x: Wc, y: Hc - 3, 'text-anchor': 'end' }, day(gh.a));
   add('text', { x: 0, y: 10, 'text-anchor': 'start' }, T('massimo ', 'peak ') + top + T(' l\'ora', ' per hour'));
   return svg;
 }
 function commOver(body) {
   if (!commReady(body)) return;
-  const it = gh.items, r = gh.repos[comm.repo] || {}, recent = it.filter((i) => Date.now() - Date.parse(i.ua) < 172800000);
-  const iss = it.filter((i) => !i.pr), prs = it.filter((i) => i.pr), last = it.reduce((m, i) => (i.ua > m ? i.ua : m), '');
+  const it = gh.items, r = gh.repos[comm.repo] || {};
+  const iss = it.filter((i) => !i.pr), prs = it.filter((i) => i.pr);
+  body.append(el('div', 'note', T('Una fotografia dei primi giorni: le ' + nf(it.length) + ' issue e PR aperte nel repository del gruppo tra il ' + dateOnly(it[0].ca) + ' e il ' + dateOnly(gh.a) + ', con lo stato che avevano il ' + dateOnly(gh.letto) + '. Dopo quei giorni il repository è passato a migliaia di PR unite a lotti, che questa scheda non segue.', 'A snapshot of the first days: the ' + nf(it.length) + ' issues and PRs opened in the group repository between ' + dateOnly(it[0].ca) + ' and ' + dateOnly(gh.a) + ', with the state they had on ' + dateOnly(gh.letto) + '. After those days the repository moved to thousands of PRs merged in batches, which this panel does not follow.')));
   if (comm.apertura_it) { const ap = el('div', '', T(comm.apertura_it, comm.apertura_en) + ' '); ap.append(link(T('La dichiarazione', 'The statement'), comm.apertura_url, 'plain'), '.'); ap.style.marginBottom = '12px'; body.append(ap); }
-  const intro = el('div', '', T('Il gruppo di verifica lavora su ', 'The verification group works on '));
+  const intro = el('div', '', T('Il gruppo di verifica ha lavorato su ', 'The verification group worked on '));
   intro.append(link(comm.repo, 'https://github.com/' + comm.repo, 'plain'), '.');
   body.append(intro);
   body.append(rows([
     [T('Issue', 'Issues'), iss.filter((i) => i.open).length + T(' aperte su ', ' open of ') + iss.length],
     ['PR', prs.filter((i) => i.merged).length + T(' unite, ', ' merged, ') + prs.filter((i) => i.open).length + T(' aperte, su ', ' open, of ') + prs.length],
-    [T('Persone', 'People'), new Set(recent.map((i) => i.u)).size + T(' con issue o PR mosse nelle ultime 48 ore', ' with issues or PRs moved in the last 48 hours')],
-    [T('Ultima mossa', 'Last move'), last ? ago(last) : '…'],
-    [T('Interesse', 'Interest'), r.stars != null ? nf(r.stars) + T(' stelle, ', ' stars, ') + nf(r.forks) + T(' fork', ' forks') : '…'],
+    [T('Persone', 'People'), new Set(it.map((i) => i.u)).size + T(' hanno aperto almeno una issue o una PR', ' opened at least one issue or PR')],
+    [T('Interesse', 'Interest'), r.stars != null ? nf(r.stars) + T(' stelle, ', ' stars, ') + nf(r.forks) + T(' fork, al ', ' forks, as of ') + dateOnly(gh.letto) : '…'],
   ]));
   body.append(el('div', 'sub', T('Issue e PR aperte, per ora', 'Issues and PRs opened, per hour')), hourBars());
   const lg = el('div', 'note'); lg.innerHTML = '<span style="color:#f6b462">■</span> issue  <span style="color:#78aafa">■</span> PR';
@@ -797,15 +789,15 @@ function commOver(body) {
     a.append(el('div', '', T(f.it, f.en)), el('span', '', String(list.length)), bar);
     body.append(a);
   }
-  body.append(el('div', 'sub', T('Ultime mosse', 'Latest moves')), itemList(it.slice().sort((p, q) => (p.ua < q.ua ? 1 : -1)), 8));
-  body.append(el('div', 'note', T('Dati di GitHub, letti ', 'GitHub data, read ') + ago(new Date(gh.t).toISOString()) + T('. Sono le 100 voci aggiornate più di recente; i filoni sono una nostra lettura dei titoli.', '. These are the 100 most recently updated items; the threads are our own reading of the titles.')));
+  body.append(el('div', 'sub', T('Le più discusse', 'Most discussed')), itemList(it.slice().sort((p, q) => q.c - p.c), 8));
+  body.append(el('div', 'note', T('Dati di GitHub letti il ' + dateOnly(gh.letto) + '. I filoni sono una nostra lettura dei titoli.', 'GitHub data read on ' + dateOnly(gh.letto) + '. The threads are our own reading of the titles.')));
 }
 // diario: una voce per giro di strumenti/aggiornamenti.py, che gira da solo due volte al giorno. Solo fatti letti da GitHub;
 // qui si compongono le frasi, nelle due lingue.
 function commLog(body) {
   if (!comm) { body.append(el('div', 'note', T('Leggo il diario.', 'Reading the log.'))); return; }
   if (!diary) { body.append(el('div', 'note', T('Il diario non è raggiungibile in questo momento.', 'The log cannot be reached right now.'))); return; }
-  body.append(el('div', 'note', T('Che cosa è successo nel repository del gruppo, a intervalli. Le voci sono generate da uno script, due volte al giorno, da ciò che GitHub riporta: conteggi, titoli, autori. Nessun commento nostro.', 'What happened in the group repository, at intervals. Entries are generated by a script, twice a day, from what GitHub reports: counts, titles, authors. No commentary of ours.')));
+  body.append(el('div', 'note', T('Che cosa è successo nel repository del gruppo tra il 21 e il 23 novembre 2026, a intervalli. Le voci sono state generate da uno script da ciò che GitHub riportava: conteggi, titoli, autori. Nessun commento nostro. Il diario è fermo a quei giorni.', 'What happened in the group repository between 21 and 23 November 2026, at intervals. Entries were generated by a script from what GitHub reported: counts, titles, authors. No commentary of ours. The log stops at those days.')));
   if (!diary.voci.length) { body.append(el('div', '', T('Nessuna voce ancora.', 'No entries yet.'))); return; }
   const delta = (now, before) => (before == null || now === before ? '' : ' (' + (now > before ? '+' : '−') + nf(Math.abs(now - before)) + ')');
   const group = (label, g) => {
@@ -872,7 +864,7 @@ function commProj(body) {
   for (const p of comm.progetti) {
     const li = el('li'), r = p.repo ? gh.repos[p.repo] : null;
     li.append(link(p.nome, p.url));
-    li.append(el('small', '', (p.it ? T(p.it, p.en) : r && r.desc ? r.desc : '') + (r ? ' · ★ ' + nf(r.stars) + T(' · ultimo push ', ' · last push ') + ago(r.pushed) : '')));
+    li.append(el('small', '', (p.it ? T(p.it, p.en) : r && r.desc ? r.desc : '') + (r ? ' · ★ ' + nf(r.stars) + T(' al ', ' as of ') + dateOnly(gh.letto) : '')));
     ul.append(li);
   }
   body.append(ul, el('div', 'note', T('Per i repository la descrizione è quella scritta dai loro autori.', 'For repositories, the description is the one written by their authors.')));

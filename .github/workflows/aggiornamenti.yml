@@ -1,8 +1,7 @@
 # Diario della scheda Comunità: due volte al giorno aggiunge una voce con i fatti letti da GitHub.
 name: Aggiornamenti della comunità
+# Fermo dal 3 dicembre 2026: il diario copre solo i primi giorni. Resta l'avvio a mano.
 on:
-  schedule:
-    - cron: '7 6,18 * * *'
   workflow_dispatch:
 permissions:
   contents: write
